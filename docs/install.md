@@ -18,7 +18,8 @@ Install the `xhs-content-workflow` skill from the same GitHub repo as this `inst
 
 This repository contains:
 
-- `xhs-content-workflow/` — the skill folder to install
+- `xhs-content-workflow/` — the main workflow skill folder
+- `leaflow-image/` — the companion image-generation skill folder
 - `docs/install.md` — this installation guide
 
 ### Boundaries
@@ -57,7 +58,8 @@ then derive:
 2. Extract it.
 3. Verify `xhs-content-workflow/SKILL.md` exists.
 4. Copy the whole `xhs-content-workflow/` folder into the install target.
-5. Tell the user to start a **new OpenClaw session** so the skill is loaded.
+5. If the user wants the image provider companion skill too, also copy `leaflow-image/` into the same skills directory.
+6. Tell the user to start a **new OpenClaw session** so the skill is loaded.
 
 ### Success message template
 

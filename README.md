@@ -28,10 +28,12 @@
 
 ## 仓库内容
 
-- `xhs-content-workflow/` — 可安装的 skill 目录
+- `xhs-content-workflow/` — 主工作流 skill
+- `leaflow-image/` — 通用生图 skill（已去敏）
 - `docs/install.md` — 给 AI agent 的安装说明
 - `PROMPT_TEMPLATE.txt` — 可直接复制的安装提示词
-- `xhs-content-workflow.skill` — 打包后的技能文件
+- `xhs-content-workflow.skill` — 打包后的主工作流技能文件
+- `leaflow-image.skill` — 打包后的生图技能文件
 
 ## 手动安装
 
@@ -49,12 +51,21 @@
 
 ## 配套技能
 
-这个公开版仓库当前先发布主工作流技能：`xhs-content-workflow`。
+当前仓库已包含两个公开能力：
 
-配套能力建议后续搭配：
-
+- `xhs-content-workflow`：主工作流
 - `leaflow-image`：用于 OpenAI-compatible / chat-completions 风格的生图接口
+
+后续还会补：
+
 - `xhs-bauhaus-poster`：用于纯黑包豪斯文字封面回退
 
-第一版先把主工作流公开出去，后续再补 companion skill 的独立发布仓库或二级说明。
+## Sponsor
+
+`Leaflow` 被列为这个公开工作流里的图像生成赞助方 / 支持方之一。
+
+这表示：
+- 仓库内包含面向其兼容接口的 `leaflow-image` 技能
+- 但使用者仍需自行配置自己的 `base URL`、`model id` 与 `API key`
+- 仓库不会内置任何私密凭据
 
