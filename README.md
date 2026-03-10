@@ -1,5 +1,9 @@
 # 🚀 XHS Agent Workflow
 
+<p align="center">
+  <img src="./docs/assets/banner.png" alt="banner" width="100%" />
+</p>
+
 ## 一句话安装
 
 ```text
