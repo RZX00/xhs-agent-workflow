@@ -11,125 +11,83 @@
       width: 1600px;
       height: 840px;
       overflow: hidden;
-      background: #050705;
-      color: #f1f5ef;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: #07090c;
+      color: #f6f6f2;
     }
     body {
       position: relative;
-      background: #050705;
+      background: #07090c url('./banner-bg.png') center center / cover no-repeat;
     }
-    .frame {
+    .shade {
       position: absolute;
-      inset: 24px;
-      border: 1px solid rgba(170,255,95,.22);
-      box-shadow: inset 0 0 0 1px rgba(170,255,95,.05);
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(5,7,10,.90) 0%, rgba(5,7,10,.82) 38%, rgba(5,7,10,.46) 66%, rgba(5,7,10,.08) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.28) 100%);
     }
-    .line-top {
+    .badge {
       position: absolute;
-      left: 60px;
-      right: 60px;
-      top: 84px;
-      height: 1px;
-      background: rgba(255,255,255,.12);
-    }
-    .line-left {
-      position: absolute;
-      top: 84px;
-      bottom: 70px;
-      left: 112px;
-      width: 1px;
-      background: rgba(255,255,255,.08);
-    }
-    .block {
-      position: absolute;
-      left: 60px;
-      top: 170px;
-      width: 22px;
-      height: 150px;
-      background: #9dff4f;
-    }
-    .circle {
-      position: absolute;
-      right: 110px;
-      top: 150px;
-      width: 126px;
-      height: 126px;
-      border: 10px solid #9dff4f;
-      border-radius: 50%;
-    }
-    .meta {
-      position: absolute;
-      left: 60px;
-      top: 42px;
-      color: rgba(255,255,255,.42);
-      letter-spacing: .32em;
-      text-transform: uppercase;
-      font-size: 18px;
+      left: 72px;
+      top: 60px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(255, 59, 92, .92);
+      font-size: 22px;
+      letter-spacing: .08em;
+      font-weight: 700;
     }
     .hero {
       position: absolute;
-      left: 150px;
-      right: 120px;
+      left: 72px;
       top: 150px;
+      max-width: 820px;
     }
-    .title {
+    h1 {
       margin: 0;
-      line-height: .9;
-      letter-spacing: -.08em;
+      font-size: 96px;
+      line-height: .92;
+      letter-spacing: -.05em;
       font-weight: 800;
-      color: #f2f4ef;
     }
-    .title .l1 { display: block; font-size: 146px; }
-    .title .l2 { display: block; margin-top: 10px; font-size: 158px; }
     .subtitle {
-      margin-top: 44px;
-      max-width: 900px;
-      font-size: 32px;
-      line-height: 1.7;
-      letter-spacing: .03em;
-      color: rgba(255,255,255,.72);
+      margin-top: 30px;
+      font-size: 31px;
+      line-height: 1.65;
+      color: rgba(255,255,255,.84);
     }
     .chips {
-      margin-top: 42px;
+      margin-top: 34px;
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .chip {
-      padding: 10px 16px;
-      border: 1px solid rgba(170,255,95,.24);
-      color: #bafc8f;
-      font-size: 20px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      background: rgba(157,255,79,.04);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.07);
+      font-size: 22px;
+      color: rgba(255,255,255,.95);
+      letter-spacing: .04em;
     }
     .footer {
       position: absolute;
-      left: 150px;
-      bottom: 62px;
-      color: rgba(255,255,255,.34);
-      font-size: 18px;
-      letter-spacing: .26em;
-      text-transform: uppercase;
+      left: 72px;
+      bottom: 54px;
+      font-size: 22px;
+      color: rgba(255,255,255,.62);
+      letter-spacing: .04em;
     }
   </style>
 </head>
 <body>
-  <div class="frame"></div>
-  <div class="line-top"></div>
-  <div class="line-left"></div>
-  <div class="block"></div>
-  <div class="circle"></div>
-  <div class="meta">public release · xhs agent workflow</div>
+  <div class="shade"></div>
+  <div class="badge">PUBLIC XIAOHONGSHU WORKFLOW</div>
   <section class="hero">
-    <h1 class="title">
-      <span class="l1">XHS Agent</span>
-      <span class="l2">Workflow</span>
-    </h1>
+    <h1>XHS Agent<br/>Workflow</h1>
     <div class="subtitle">
-      小红书内容自动化公开工作流：选题、提炼观点、AI 生图优先、二维码登录回传、发布、巡检与复盘。
+      把本地笔记变成可发布的小红书内容：选题、提炼、AI 生图、二维码登录回传、发布、巡检、复盘。
     </div>
     <div class="chips">
       <div class="chip">AI Image First</div>
@@ -137,6 +95,6 @@
       <div class="chip">Publish · Monitor · Review</div>
     </div>
   </section>
-  <div class="footer">bauhaus editorial · public skill release</div>
+  <div class="footer">Configurable source root · configurable image provider · Feishu-first QR callback</div>
 </body>
 </html>

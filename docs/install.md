@@ -2,11 +2,21 @@
 
 ## For Humans
 
-Copy this to your AI agent:
+把下面这句话丢给你的 AI agent：
 
 ```text
 帮我安装 XHS Agent Workflow：https://raw.githubusercontent.com/RZX00/xhs-agent-workflow/main/docs/install.md
 ```
+
+这个仓库安装后的核心能力不是“单个脚本”，而是一条固定的小红书内容工作流：
+
+- 选材
+- 提炼标题 / 正文 / 标签 / 视觉 brief
+- AI 生图优先
+- 登录时二维码回传
+- 发布
+- 记录元数据
+- 巡检与复盘
 
 ---
 
@@ -14,24 +24,26 @@ Copy this to your AI agent:
 
 ### Goal
 
-Install the `xhs-content-workflow` skill from the same GitHub repo as this `install.md` file into the user's OpenClaw skills directory.
+Install the public `xhs-content-workflow` skill from this repository into the user's OpenClaw skills directory.
 
-This repository contains:
+If the user also wants the default image-generation path, install `leaflow-image` together with it.
 
-- `xhs-content-workflow/` — the main workflow skill folder
-- `leaflow-image/` — the companion image-generation skill folder
-- `docs/install.md` — this installation guide
+### What this repo contains
+
+- `xhs-content-workflow/` — main workflow skill
+- `leaflow-image/` — companion image-generation skill
+- `docs/install.md` — this file
 
 ### Boundaries
 
 - Do **not** use `sudo` unless the user explicitly approved.
-- Do **not** modify files outside the skill install target and temporary directories.
-- Do **not** auto-install extra system packages just because the skill may use them later.
+- Do **not** modify files outside the install target and temporary directories.
+- Do **not** auto-install unrelated system packages just because the workflow may use them later.
 - Do **not** unpack or install into the user's active project root unless they explicitly asked.
 
-### Install target
+### Preferred install target
 
-Preferred target:
+Primary target:
 
 - `<workspace>/skills/xhs-content-workflow`
 
@@ -39,7 +51,7 @@ Fallback target:
 
 - `~/.openclaw/skills/xhs-content-workflow`
 
-If both exist, prefer the workspace-local `skills/` folder unless the user asks for a global install.
+If both exist, prefer the workspace-local `skills/` folder unless the user asked for a global install.
 
 ### Source derivation
 
@@ -54,13 +66,13 @@ then derive:
 
 ### Install steps
 
-1. Download the repo zip to a temporary directory.
+1. Download the repo zip into a temporary directory.
 2. Extract it.
 3. Verify `xhs-content-workflow/SKILL.md` exists.
 4. Copy the whole `xhs-content-workflow/` folder into the install target.
-5. If the user wants the image provider companion skill too, also copy `leaflow-image/` into the same skills directory.
+5. If the user wants the AI-image-first path too, also copy `leaflow-image/` into the same skills directory.
 6. Tell the user to start a **new OpenClaw session** so the skill is loaded.
 
 ### Success message template
 
-> Installed `xhs-content-workflow` into `<target>`. Start a new OpenClaw session and then invoke it normally.
+> Installed `xhs-content-workflow` into `<target>`. If requested, also installed `leaflow-image`. Start a new OpenClaw session and then invoke it normally.
