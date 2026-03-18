@@ -18,6 +18,8 @@
 - 记录元数据
 - 巡检与复盘
 
+当前公开版默认是 **post-MCP** 的：发布主链优先走本地 browser / API wrapper，而不是把 MCP 当成必需前提。
+
 ---
 
 ## For AI Agents

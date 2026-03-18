@@ -1,6 +1,6 @@
 ---
 name: xhs-content-workflow
-description: Public, reusable Xiaohongshu content workflow for turning local notes into publishable posts. Use when an agent needs a fixed pipeline that: (1) selects content from a configurable source root, (2) extracts title/body/tags, (3) prioritizes AI-generated images, (4) falls back to text posters when needed, (5) captures login QR codes and sends them to a configured channel such as Feishu, and (6) records publish and review metadata without relying on one user's private local setup.
+description: Public, reusable Xiaohongshu agent workflow for turning local notes into publishable posts. Default to AI-image-first generation through the companion `leaflow-image` skill and publish through a post-MCP browser/API hybrid wrapper: prefer API when tags/topics must be attached deterministically, otherwise use the creator-page browser path first and fall back to API when possible. Keep login QR callback in the workflow when re-auth is needed.
 ---
 
 # XHS Content Workflow
@@ -13,11 +13,12 @@ Read `references/fixed-workflow.md` before wiring adapters or login flows.
 ## Core Requirements
 
 - Treat the content root as configurable.
-- Treat the image provider as configurable.
-- Treat the publish adapter as configurable.
+- Treat the image provider as configurable, but prefer the companion `leaflow-image` path by default.
+- Treat the publish layer as configurable, but default to a **post-MCP hybrid wrapper**.
 - Default to AI-generated images first.
 - If login is required, send the QR image to the configured callback channel.
 - Keep the workflow fixed even when adapters change.
+- Prefer local browser / API wrappers over MCP for publishing.
 
 ## Public Workflow Contract
 
@@ -41,19 +42,36 @@ Outputs:
 - Private API keys
 - One-machine-only assumptions
 - One-provider-only logic in the workflow layer
+- MCP-only assumptions in the publish path
 
 ## Suggested Resource Split
 
 - `scripts/` should hold adapter scripts and config loaders
 - `references/` should hold workflow rules, callback rules, and example contracts
 
-## First implementation target
+## Current default implementation target
 
 Implement the workflow around these generic phases:
 1. Source selection
 2. Copy extraction
-3. Image generation
+3. Image generation (default: Leaflow companion skill)
 4. QR-login callback if needed
-5. Publish
+5. Publish (default: post-MCP browser/API hybrid wrapper)
 6. Monitor
 7. Review
+
+## Default scripts in this public repo
+
+- `scripts/load_config.py` — load workflow config from env / `.env`
+- `scripts/send_login_qr.py` — send login QR image through the configured callback channel
+- `scripts/publish_post.py` — stable hybrid wrapper entry for publish
+- `scripts/publish_via_camoufox.py` — current direct creator-page browser adapter
+
+## Notes for agents
+
+- Prefer `python3 scripts/publish_post.py ...` as the stable entry.
+- `publish_post.py` owns route selection: prefer API when tags/topics must be attached deterministically; otherwise use the browser path first and fall back to API when possible.
+- Treat `publish_via_camoufox.py` as the concrete browser adapter implementation for the current creator-page DOM.
+- Keep the QR callback requirement in the workflow even if an already-saved cookie often avoids it.
+- The workflow layer should prefer `leaflow-image` for visuals before considering non-AI fallback images.
+- Do not use MCP for publishing in this public version.

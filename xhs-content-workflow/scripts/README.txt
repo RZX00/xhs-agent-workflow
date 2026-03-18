@@ -1,8 +1,13 @@
-Placeholder for public workflow scripts.
-Planned first scripts:
+Public workflow scripts.
+
+Current default scripts:
 - load_config.py
-- select_source.py
-- build_post_payload.py
 - send_login_qr.py
-- publish_adapter.py
-- review_summary.py
+- publish_post.py
+- publish_via_camoufox.py
+
+Notes:
+- `publish_post.py` is the stable post-MCP wrapper entry.
+- `publish_post.py` decides between browser/API paths.
+- `publish_via_camoufox.py` is the current direct creator-page browser adapter.
+- Leaflow image generation remains the preferred companion path for visuals.
